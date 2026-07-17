@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Hybrid Gaussian Wang Tiles for Class-aware Authoring and Rendering - Yunfan Zeng, Li Ma, Pedro V. Sander">
+  <meta name="description" content="A class-aware Wang tiling framework that synthesizes large, richly detailed multi-class Gaussian Splatting scenes with hybrid tiling, real-time rendering, and interactive authoring.">
+  <meta name="keywords" content="Gaussian Splatting, Wang Tiles, Multi-class Synthesis, Hybrid Tiling, Real-time Rendering, Interactive Authoring, Mesh Texturing, Computer Graphics, SIGGRAPH 2026">
+  <meta name="author" content="Yunfan Zeng, Li Ma, Pedro V. Sander">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <title>Hybrid Gaussian Wang Tiles</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/png" href="static/images/icon.png">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style"
+    onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">Hybrid Gaussian Wang Tiles for Class-aware Authoring and
+                Rendering</h1>
+              <div class="is-size-4">
+                <a href="https://s2026.siggraph.org/" target="_blank" style="color: #000;">
+                  SIGGRAPH 2026, Los Angeles
+                </a>
+              </div>
+              <br>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <a href="https://yunfan.zone/" target="_blank">Yunfan Zeng</a><sup>1</sup>,</span>
+                <span class="author-block">
+                  <a href="https://limacv.github.io/homepage/" target="_blank">Li Ma</a><sup>2</sup>,</span>
+                <span class="author-block">
+                  <a href="https://www.cse.ust.hk/~psander/" target="_blank">Pedro V. Sander</a><sup>1</sup>
+                </span>
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">
+                  <sup>1</sup>The Hong Kong University of Science and Technology, Hong Kong SAR, China<br>
+                  <sup>2</sup>Eyeline Labs, USA<br>
+                </span>
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <!-- Paper PDF -->
+                  <span class="link-block">
+                    <a href="https://hkustconnect-my.sharepoint.com/:f:/g/personal/yzengbm_connect_ust_hk/IgBptKlWxrr_SKexTs5QwQ-NAcncoO88CXEJ-8-WwXQGrpY?e=viillu" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Paper</span>
+                    </a>
+                  </span>
+
+                  <!-- TODO: Replace with GitHub repository URL when available -->
+                  <span class="link-block">
+                    <a href="#" title="Coming soon (TBD)"
+                      class="external-link button is-normal is-rounded is-dark" disabled>
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code (TBD)</span>
+                    </a>
+                  </span>
+
+                  <!-- TODO: Add dataset link when available -->
+                  <span class="link-block">
+                    <a href="#" title="Coming soon (TBD)"
+                      class="external-link button is-normal is-rounded is-dark" disabled>
+                      <span class="icon">
+                        <i class="fas fa-database"></i>
+                      </span>
+                      <span>Dataset (TBD)</span>
+                    </a>
+                  </span>
+
+                  <!-- TODO: Add demo link when available -->
+                  <span class="link-block">
+                    <a href="#" title="Coming soon (TBD)"
+                      class="external-link button is-normal is-rounded is-dark" disabled>
+                      <span class="icon">
+                        <i class="fas fa-globe"></i>
+                      </span>
+                      <span>Demo (TBD)</span>
+                    </a>
+                  </span>
+                  <br>
+                  <br>
+                  <br>
+
+                  <!-- Fast-forward video -->
+                  <video poster="" id="fastforward" autoplay controls muted loop height="100%" preload="metadata">
+                    <source src="static/videos/fastforward.mp4" type="video/mp4">
+                  </video>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paper abstract -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                We present a framework for synthesizing large, richly detailed scenes from multiple Gaussian Splatting
+                exemplars using a class-aware Wang tiling formulation, building on Gaussian Splatting Wang Tiles as the
+                underlying representation. The method introduces a multi-class representation that supports both hard
+                class regions and hybrid tiles that mix Gaussians from different classes at fine spatial scales,
+                enabling smooth and organic transitions between classes. Hybrid tiles are generated at runtime by a
+                priority-based selection scheme that selects and blends tile contents based on class importance and
+                spatial context. To preserve real-time performance in large multi-class scenes, we introduce a
+                CPU&ndash;GPU hybrid sorting and caching strategy that balances workload and improves frame stability.
+                The system also includes a new interactive authoring tool for real-time editing of scene structure and
+                class distributions. Finally, we demonstrate that the approach can be applied to arbitrary meshes with
+                polycube mapping, turning the tiled Gaussian fields into high-frequency 3D textures with controllable,
+                artist-directed variation, providing rich visuals and great flexibility.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End paper abstract -->
+
+    <!-- Contributions -->
+    <section class="section hero">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column">
+            <h2 class="title">Contributions</h2>
+            <div class="content has-text-justified">
+              <ul>
+                <li>A <b>multi-class tiling formulation</b> with per-Gaussian runtime class selection.</li>
+                <li>A <b>hybrid tiling</b> scheme for smooth, coverage-preserving class mixing on the GPU.</li>
+                <li>A <b>hybrid CPU&ndash;GPU sorting strategy</b> for real-time multi-class rendering.</li>
+                <li>An <b>interactive, GPU-resident authoring system</b> with instant feedback.</li>
+                <li><b>Mesh texturing via inverse polycube mapping</b> for rich surface detail.</li>
+              </ul>
+              <img src="static/images/teaser.png" alt="A complex multi-class scene rendered with hybrid tiling"
+                loading="lazy" />
+              <p class="is-size-6 has-text-grey" style="margin-top: 0.5rem;">
+                A complex multi-class scene synthesized from multiple Gaussian Splatting exemplars and rendered in
+                real time with class-aware hybrid tiling. Top right: color-coded LOD map (black curves and green
+                tiles show LOD blending regions). Bottom right: color-coded class map.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End contributions -->
+
+    <!-- Multi-class & hybrid tiling -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column">
+            <h2 class="title">Class-aware and Hybrid Tiling</h2>
+            <div class="content has-text-justified">
+              <p>
+                We extend Gaussian Splatting Wang Tiles to <b>multiple classes</b> with arbitrary, tile-independent
+                boundaries selected at runtime in the shader. To avoid hard partitions, <b>hybrid tiling</b> mixes tile
+                content from different classes per Gaussian by keeping the highest <em>weighted priority</em>
+                \( \tilde{P}_c = P_c^{1/\alpha_c} \), which preserves target class coverage while producing smooth,
+                organic transitions&mdash;without blending artifacts or extra geometry.
+              </p>
+              <img src="static/images/hybrid_tiling.png" alt="Comparison of fixed, arbitrary, and hybrid class boundaries"
+                loading="lazy" />
+              <p class="is-size-6 has-text-grey">
+                (a) fixed, (b) arbitrary, and (c) hybrid class boundaries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End multi-class & hybrid tiling -->
+
+    <!--BibTex citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title">BibTeX</h2>
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <i class="fas fa-copy"></i>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@inproceedings{Zeng:2026:hgwt,
+  author = {Zeng, Yunfan and Ma, Li and Sander, Pedro V.},
+  title = {Hybrid Gaussian Wang Tiles for Class-aware Authoring and Rendering},
+  year = {2026},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  booktitle = {Special Interest Group on Computer Graphics and Interactive Techniques Conference Conference Papers (SIGGRAPH Conference Papers '26)},
+  location = {Los Angeles, CA, USA},
+  series = {SIGGRAPH Conference Papers '26},
+  doi = {10.1145/3799902.3811204}
+}</code></pre>
+      </div>
+    </section>
+    <!--End BibTex citation -->
+
+
+    <footer class="footer">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column is-8">
+            <div class="content">
+
+              <p>
+                This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                  target="_blank">Academic Project Page Template</a> which was adopted from the <a
+                  href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+                This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank">Creative
+                  Commons Attribution-ShareAlike 4.0 International License</a>.
+              </p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MathJax for inline equations -->
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+</body>
+
+</html>
